@@ -1,0 +1,18 @@
+[project]
+name = "weatherboyd"
+version = "1.0.0"
+description = "Weather app developed by Travis Boyd"
+dependencies = [
+    "flask",
+]
+
+[build-system]
+requires = ["flit_core<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["weatherboyd"]
