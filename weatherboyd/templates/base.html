@@ -1,18 +1,35 @@
 <!doctype html>
-<title>{% block title %}{% endblock %} - Flaskr</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<html>
+<head>
+  <title>{% block title %}{% endblock %} - WeatherBoyd</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
 <nav>
-  <h1>Flaskr</h1>
-  <ul>
-    {% if g.user %}
-      <li><span>{{ g.user['username'] }}</span>
-      <li><a href="{{ url_for('auth.logout') }}">Log Out</a>
-    {% else %}
-      <li><a href="{{ url_for('auth.register') }}">Register</a>
-      <li><a href="{{ url_for('auth.login') }}">Log In</a>
-    {% endif %}
-  </ul>
+  <div class="nav-container">
+    <h1>
+      <img src="{{ url_for('static', filename='icons/WeatherBoydLogo.svg') }}" class="logo-img" alt="WeatherBoyd Logo">
+    </h1>
+    <ul>
+      {% if g.user %}
+      <li><span class="user">{{ g.user['username'] }}</span>
+        <li><a class="logout" href="{{ url_for('auth.logout') }}">Log Out</a>
+          {% else %}
+          <li><a class="register" href="{{ url_for('auth.register') }}">Register</a>
+            <li><a class="login" href="{{ url_for('auth.login') }}">Log In</a>
+              {% endif %}
+    </ul>
+  </div>
 </nav>
+
+{% block extra %}{% endblock %}
+
 <section class="content">
   <header>
     {% block header %}{% endblock %}
@@ -22,3 +39,4 @@
   {% endfor %}
   {% block content %}{% endblock %}
 </section>
+</html>

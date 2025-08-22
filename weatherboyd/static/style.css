@@ -1,0 +1,267 @@
+html {
+  font-family: sans-serif;
+  background: #eee;
+  padding: 0rem;
+}
+
+body {
+  max-width: 100%;
+  margin: 0 auto;
+  background: white;
+  font-size: 6px;
+}
+h1 {
+  font-family: serif;
+  color: #377ba8;
+  margin: 1rem 0;
+}
+a {
+  color: #377ba8;
+}
+hr {
+  border: none;
+  border-top: 1px solid lightgray;
+}
+
+.nav-container {
+  display: flex;
+}
+nav {
+  background: #16bcd8;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 2.5rem;
+}
+nav h1 {
+  flex: auto;
+  margin: 0;
+}
+nav h1 a {
+  display: flex;
+  text-decoration: none;
+  padding: 0.25rem 0.5rem;
+}
+nav ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.user {
+  color: white;
+}
+
+.register:hover {
+  color: white;
+}
+
+.register {
+  color: #ffde7a;
+  font-size: clamp(0.5rem, 2vw, 1.25rem);
+}
+
+.logout,
+.location-button,
+.login {
+  font-size: clamp(0.5rem, 2vw, 1.25rem);
+  white-space: nowrap;
+  color: #16bcd8;
+  background-color: #ffde7a;
+  text-decoration: none;
+  border-radius: 12px;
+  box-shadow:
+    0 12px 16px 0 rgba(0, 0, 0, 0.24),
+    0 17px 50px 0 rgba(0, 0, 0, 0.19);
+}
+.logout:hover,
+.location-button:hover,
+.login:hover {
+  box-shadow:
+    0 0 0 0 rgba(0, 0, 0, 0.24),
+    0 0 0 0 rgba(0, 0, 0, 0.19);
+}
+
+nav ul li a,
+nav ul li span,
+header .action {
+  display: block;
+  padding: 0.5rem 2rem;
+  margin: 1rem;
+  font-weight: bold;
+  font-size: 1em;
+}
+
+.hero {
+  background-color: #16bcd8;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 2rem 1rem;
+}
+
+.logo-img {
+  width: 100%; /* scale to container width */
+  height: auto; /* maintain aspect ratio */
+  min-width: 100px; /* optional limit */
+  max-width: 300px; /* optional limit */
+}
+
+.globe-img {
+  width: 100%; /* scale to container width */
+  height: auto; /* maintain aspect ratio */
+  max-width: 600px; /* optional limit */
+}
+
+@media (max-width: 800px) {
+  .hero {
+    flex-direction: column;
+  }
+  .object {
+    order: -1;
+  }
+  .left {
+    align-items: center;
+  }
+}
+
+@media (max-width: 800px) {
+  .searchinputwrapper i {
+    visibility: hidden;
+  }
+}
+
+.object {
+  height: 100%;
+}
+
+.left {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+.search {
+  font-size: clamp(1rem, 5vw, 5rem);
+  font-family: "Work Sans", sans-serif;
+  font-style: normal;
+  text-decoration: underline;
+  text-decoration-color: #ffde7a;
+  color: white;
+}
+
+input::placeholder {
+  color: white; /* black text instead of faded */
+  opacity: 1; /* make fully opaque (default is ~0.5) */
+  font-style: normal; /* optional: remove italic if needed */
+}
+
+.searchinputwrapper {
+  width: 70%;
+  height: 3rem;
+  border: 2px solid white;
+  border-bottom: 2px solid #ffde7a;
+  border-radius: 12px;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 0 1rem; /* horizontal padding only */
+  background-color: #16bcd8; /* optional */
+  gap: 0.5rem;
+  overflow: hidden;
+}
+
+.searchinputwrapper i {
+  padding: 0;
+  margin: 0;
+}
+
+.searchinput {
+  flex: 1; /* take up remaining space */
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-size: clamp(0.5rem, 2vw, 1.25rem);
+  padding: 0; /* remove default padding */
+}
+
+.location-button {
+  font-size: clamp(0.5rem, 2vw, 1.25rem);
+  border: none;
+  padding: 1rem 1rem;
+}
+
+.content {
+  padding: 0 1rem 1rem;
+}
+.content > header {
+  border-bottom: 1px solid lightgray;
+  display: flex;
+  align-items: flex-end;
+}
+.content > header h1 {
+  flex: auto;
+  margin: 1rem 0 0.25rem 0;
+}
+.flash {
+  margin: 1em 0;
+  padding: 1em;
+  background: #cae6f6;
+  border: 1px solid #377ba8;
+}
+.post > header {
+  display: flex;
+  align-items: flex-end;
+  font-size: 0.85em;
+}
+.post > header > div:first-of-type {
+  flex: auto;
+}
+.post > header h1 {
+  font-size: 1.5em;
+  margin-bottom: 0;
+}
+.post .about {
+  color: slategray;
+  font-style: italic;
+}
+.post .body {
+  white-space: pre-line;
+}
+
+.content img {
+  width: 100%;
+}
+
+.content:last-child {
+  margin-bottom: 0;
+}
+.content form {
+  margin: 1em 0;
+  display: flex;
+  flex-direction: column;
+}
+.content label {
+  font-weight: bold;
+  margin-bottom: 0.5em;
+}
+.content input,
+.content textarea {
+  margin-bottom: 1em;
+}
+.content textarea {
+  min-height: 12em;
+  resize: vertical;
+}
+input.danger {
+  color: #cc2f2e;
+}
+input[type="submit"] {
+  align-self: start;
+  min-width: 10em;
+}
