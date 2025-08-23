@@ -108,7 +108,7 @@ Further, I would store user locations in a database to fetch locations they freq
 
 ## 📸Video
 
-[Watch the demo on YouTube](https://youtu.be/YOUR_VIDEO_ID)
+[Watch the demo on YouTube](https://www.youtube.com/watch?v=1xdnH9F0h-M)
 
 ## 🎯 What I Learned
 
