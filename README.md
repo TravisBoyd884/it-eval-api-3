@@ -1,135 +1,111 @@
-# Common Waste Coding Challenge 🌤️
+# [WeatherBoyd] - Common Waste Coding Challenge Submission
 
-Welcome to Common Waste's IT Intern coding challenge! We're excited to see what you can build :)
+## 🏗️ Project Overview
 
-## 📋 Overview
+This application combines the OpenWeather One Call API and the Unsplash API
+to present users with a clean and readable dashboard of the weather in the city
+they input.
 
-Your mission is to create a **small weather dashboard that showcases your ability to connect different systems together**. Think of it as building a mini full-stack integration project that combines data from multiple APIs and presents it through a clean web interface.
+## 🚀 How to Run This Project
 
-### The Challenge: Weather & Image Integration Tool
+### Prerequisites
 
-Build a web application that:
-1. **Takes user input** - Allow users to enter a city name (or select from a dropdown)
-2. **Fetches weather data** - Get current weather information for that city
-3. **Fetches related imagery** - Find an appropriate image based on the weather or location
-4. **Displays everything beautifully** - Present the combined data in a clean, user-friendly interface
+- Users will need Python3
 
-## 🎯 What We're Looking For
+### Installation Steps
 
-This challenge is designed to showcase skills you'll use in the role:
-- **API Integration** - Working with external services (like you'll do with Odoo integrations)
-- **Full-stack thinking** - Both frontend and backend considerations
-- **Python proficiency** - Backend logic and data processing
-- **Problem-solving** - How you handle errors and edge cases
-- **Documentation** - Clear explanations of your approach
+## 🔑 API Setup
 
-## 📋 Requirements
+OpenWeather:
 
-### Frontend
-- Create a web interface where users can input a city name
-- Display results in a clean, intuitive format (think dashboard or card layout)
-- Handle user interactions smoothly
+1. Sign up at [https://home.openweathermap.org/users/sign_up](https://home.openweathermap.org/users/sign_up)
+2. After logging in, go to your profile and then API Keys
+3. Copy your default key or generate a new one. Use this as OPEN_WEATHERMAP_KEY
 
-### Backend (Python Preferred)
-- Build a web service (Flask, FastAPI, Django, or similar)
-- Integrate with a **weather API** (OpenWeatherMap, WeatherAPI, etc.)
-- Integrate with an **image API** (Unsplash, Pexels, etc.)
-- Process and combine data from both APIs
+Unsplash:
 
-### Data Processing & Logic
-- Parse JSON responses from APIs
-- Add some "smart" logic (e.g., if temp < 32°F, categorize as "cold" when finding an image)
-- Use weather conditions or location to influence image selection
+1. Go to [https://unsplash.com/developers](https://unsplash.com/developers) and log in
+2. Create a new Application
+3. Copy your Access Key. Use this as UNSPLASH_ACCESS_KEY 4.
 
-### Error Handling
-- Handle cases like "city not found"
-- Graceful API error handling
-- User-friendly error messages
+### Then:
 
-## 🛠️ Technical Flexibility
+```bash
+# Clone the repo
+git clone git@github.com:TravisBoyd884/it-eval-api-3.git
+cd src
 
-**Languages & Frameworks:** While we'd love to see some Python, you're welcome to use any languages or frameworks you're comfortable with. Popular choices include:
-- **Backend:** Python (Flask/FastAPI), Node.js, PHP, etc.
-- **Frontend:** Server-side templating from backend (Jinja2), vanilla JS, React, Vue, etc.
-- **Styling:** CSS, Bootstrap, Tailwind, etc.
+# Install dependencies
+pip install poetry
+poetry install
+pip install --upgrade flask
 
-**AI Tools:** You are welcome to use AI tools during your research and development process. Since we are evaluating your problem-solving skills though, please let us know how you used AI in your project either in your project README or within code comments. This could include:
-- Which AI tools you used (ChatGPT, Claude, GitHub Copilot, etc.)
-- How you used them (debugging, code generation, research, etc.)
-- Specific areas where AI helped (API integration, CSS styling, error handling, etc.)
 
-## 📝 Deliverables
+# Set up environment variables
+cp .env.example .env
+# Edit .env with your API keys
 
-### Required Files
-1. **README.md** - Your project documentation (see below, or template in `SUBMISSION_TEMPLATE.md`)
-2. **Source code** - All your application files
-3. **Requirements/Dependencies** - How to install and run your project
+# Run the application
+flask --app ./src/weatherboyd run
+```
 
-### Your README Should Include:
-- **Project description** - What your app does
-- **Setup instructions** - Step-by-step how to run it
-- **API keys setup** - How to configure external APIs
-- **Features implemented** - What works and what doesn't
-- **AI assistance used** - Where and how you used AI tools
-- **Architecture notes** - Brief overview of your approach
-- **Known issues/limitations** - What could be improved
+## ✅ Features Implemented
 
-## 🌟 Bonus Features (Optional)
+- [x] Basic weather data fetching
+- [x] Image fetching based on weather
+- [x] Clean UI for city input
+- [x] Error handling for invalid cities
 
-Want to go above and beyond? Here are some ideas:
-- **Caching** - Store API results temporarily to reduce calls
-- **Multiple cities** - Allow users to compare several locations
-- **Responsive design** - Mobile-friendly interface
-- **Data visualization** - Charts or graphs of weather data
-- **Location detection** - Auto-detect user's city
-- **Deployment** - Host it on Heroku, Vercel, Cloudflare, etc.
-- **Any other cool feature** you think would be awesome!
+## 🤖 AI Assistance Used
 
-## 📅 Timeline & Expectations
+- **Tool used:** ChatGPT
+  I used ChatGPT as a coding assistant while developing this project. It helped me in two main ways:
 
-**Duration:** You have **one full week** from when you gain access to this repo.
+Documentation support.
 
-**Time Investment:** This shouldn't take your entire week! We expect this might take 6-12 hours spread across several days, giving you flexibility around your schedule.
+Code assistance – providing logic and examples for:
 
-**Completion Level:** **It's perfectly okay if you only complete part of the challenge.** We care much more about:
-- **Quality over quantity**
-- **Clear documentation of your approach**
-- **How you handle problems you encounter**
-- **Code organization and readability**
+Integrating the Unsplash API to fetch images related to the current weather and city.
 
-## 📤 Submission Process
+Building the Plotly graph using OpenWeatherMap hourly data to visualize temperature, humidity, clouds, and precipitation.
 
-1. **Fork this repository** or create a copy
-2. **Build your solution** in your forked repo
-3. **Share your repo** with the GitHub user `PhysCorp`
-4. **Send us an email** once you've completed your work
+While the final implementation and integration decisions were my own, ChatGPT was used to speed up development and improve clarity in both code and documentation.
 
-**Note:** We'll still consider your submission even if the code doesn't run perfectly. However, a working demo will help us better evaluate your work, so please include clear setup instructions!
+## 🏗️ Architecture & Design Decisions
 
-## ❓ Need Help?
+### Technology choices and why
 
-If you have questions about the requirements or run into technical issues with the challenge setup, feel free to reach out. We want you to succeed!
+I chose Flask as the backend framework because it is lightweight, easy to set up, and flexible for building a small web application. For rendering pages I used Jinja templates, which integrate naturally with Flask and make it simple to pass weather data and images into HTML. To source data, I used the OpenWeather API for accurate and detailed weather information, and the Unsplash API to provide location- and weather-based images, which adds a more engaging user experience.
 
-## 📚 Helpful Resources
+### Code structure
 
-### Weather APIs
-- [OpenWeatherMap](https://openweathermap.org/api) - Free tier available
-- [WeatherAPI](https://www.weatherapi.com/) - Free tier available
+The project is organized with a src/ folder containing the main Flask app and supporting modules. Routes are grouped using Flask blueprints (e.g., weather.py) to keep the logic modular. Templates are stored separately and rendered with Jinja. Configuration values such as API keys are stored in a .env file to keep secrets out of version control.
 
-### Image APIs
-- [Unsplash](https://unsplash.com/developers) - Free tier available
-- [Pexels](https://www.pexels.com/api/) - Free tier available
+Interesting technical decisions
+A few notable decisions include:
 
-### Python Web Frameworks
-- [Flask Quickstart](https://flask.palletsprojects.com/quickstart/)
-- [FastAPI Tutorial](https://fastapi.tiangolo.com/tutorial/)
+Using Plotly to build an interactive graph of hourly weather data (temperature, humidity, clouds, and precipitation).
 
----
+Writing logic to combine OpenWeather’s current conditions with Unsplash image queries, so the background photo reflects both the city and the weather.
 
-**Good luck, and we're excited to see what you create!**
+Restricting city input to U.S. cities with state codes for more reliable geocoding results.
 
----
+## 🐛 Known Issues / Limitations
 
-Built with ❤️ for our client in waste management
+If I had more time, I would fully implement the current location feature, which is not working in the current version of the application. This would involve integrating browser geolocation with the backend so that the app can automatically detect and display weather data based on the user’s position.
 
-*This challenge is part of the Common Waste IT Intern interview process, with technical evaluation support from Computer Motivators.*
+I would also create a suite of unit tests to verify core logic such as input parsing, API request handling, and data formatting. In addition, I would add integration tests to ensure the end-to-end flow — from fetching weather data to rendering graphs and images — works correctly. These improvements would make the application more complete, reliable, and easier to maintain.
+
+## 📸 Screenshots
+
+Include a screenshot or two of your working application (optional but helpful!)
+
+## 🎯 What I Learned
+
+Optional: What was new or challenging about this project?
+
+Through building this project, I learned how to integrate multiple third-party APIs into a Flask application and handle the differences between them. I became more comfortable working with Flask and Jinja, particularly in organizing routes, passing data into templates, and keeping configuration values safe with environment variables.
+
+I also learned how to use Plotly to create interactive visualizations, which helped me understand how to process and present time-series data like hourly weather conditions. While working with the Unsplash API, I practiced writing logic to make image queries context-aware, combining both the city and current weather to improve the user experience.
+
+Finally, I gained experience in thinking about project structure, error handling, and user input validation — skills that will carry over into future projects and make me a stronger developer.
