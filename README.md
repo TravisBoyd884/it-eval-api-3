@@ -41,12 +41,15 @@ source ./venv/bin/activate
 # Install dependencies
 pip install poetry
 poetry install
-pip install --upgrade flask
+pip install --upgrade flask requests
 
 
 # Set up environment variables
 cp .env.example .env
 # Edit .env with your API keys
+
+# Initialize the database
+flask --app ./src/weatherboyd init-db
 
 # Run the application
 flask --app ./src/weatherboyd run
@@ -99,9 +102,9 @@ If I had more time, I would fully implement the current location feature, which 
 
 I would also create a suite of unit tests to verify core logic such as input parsing, API request handling, and data formatting. In addition, I would add integration tests to ensure the end-to-end flow — from fetching weather data to rendering graphs and images — works correctly. These improvements would make the application more complete, reliable, and easier to maintain.
 
-## 📸 Screenshots
+## 📸Video
 
-Include a screenshot or two of your working application (optional but helpful!)
+[Watch the demo on YouTube](https://youtu.be/YOUR_VIDEO_ID)
 
 ## 🎯 What I Learned
 
