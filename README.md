@@ -33,7 +33,10 @@ Unsplash:
 ```bash
 # Clone the repo
 git clone git@github.com:TravisBoyd884/it-eval-api-3.git
-cd src
+
+# Create and activate virtual environment
+python -m venv ./venv
+source ./venv/bin/activate
 
 # Install dependencies
 pip install poetry
