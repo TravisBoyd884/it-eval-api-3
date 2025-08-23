@@ -1,6 +1,6 @@
 .venv/
 
-poetry.loc
+poetry.lock
 
 .env
 
