@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block extra %}
+<div class="hero">
+  <div class="left"> 
+      <div class="search">Search For Your City</div>    
+        <form class="searchinputwrapper" method="post">
+          <input
+            name="city"
+            id="city"
+            class="searchinput"
+            type="text"
+            placeholder="Enter city and state (e.g., Detroit, MI)"
+            required
+            pattern="^[A-Za-z .'\-]+(?:,\s*[A-Za-z .'\-]+){0,2}$"
+            title="Use: City[, State][, Country]. For US, use 2-letter state and 2-letter country code (US)."
+          >
+          <i class="fa fa-search"></i>
+          </input>
+        </form>
+        <div>
+          under construction
+          <div class="searchbutton">
+            <button class="location-button" id="locationBtn">
+              Or Use Your Location
+              <i class="fa fa-home"></i>
+            </button>
+          </div>    
+        </div>
+    </div>
+    <div class="object">
+      <img src="{{ url_for('static', filename='icons/Globe.svg') }}" class="globe-img" alt="Globe">
+    </div>  
+  
+</div>
+{% endblock %}
+
+{% block content %}
+{% endblock %}

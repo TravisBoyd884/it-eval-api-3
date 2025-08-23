@@ -12,6 +12,9 @@ def create_app(test_config=None):
     app.config.from_mapping(
         SECRET_KEY=os.getenv("SECRET_KEY"),
         DATABASE=os.path.join(app.instance_path, "weatherboyd.sqlite"),
+        OPEN_WEATHERMAP_KEY=os.getenv("OPEN_WEATHERMAP_KEY"),
+        UNSPLASH_ACCESS_KEY=os.getenv("UNSPLASH_ACCESS_KEY"),
+        UNSPLASH_SECRET_KEY=os.getenv("UNSPLASH_SECRET_KEY"),
     )
 
     if test_config is None:
@@ -32,8 +35,8 @@ def create_app(test_config=None):
 
     app.register_blueprint(auth.bp)
 
-    @app.route("/")
-    def index():
-        return render_template("/index.html")
+    from . import weather
+
+    app.register_blueprint(weather.bp)
 
     return app

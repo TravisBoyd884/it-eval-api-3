@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block header %}
+<h1>{% block title %}{{city}}{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+<div class="temp-icon">
+  <img class="weather-icon" src="{{ icon_url }}" alt="Weather icon"
+      style="width:50px; height:50px;">
+  <h2 class="temp">
+    {{temp}}&deg;F
+  </h2>
+</div>
+<div>{{local_time}}</div>
+<div>{{weather_info}}</div>
+<div class="main-weather-container">
+  <h1>Hourly Weather</h1>
+  <div class="hourly-container">
+    {% for hour in hourly %}
+    <div class="hour-card">
+      <p><strong>{{ hour.time }}</strong></p>
+      <img src="{{ hour.icon_url }}" alt="icon" style="width:50px; height:50px;">
+      <p>{{ hour.temp }}°F</p>
+      <p>{{ hour.description }}</p>
+    </div>
+    {% endfor %}
+  </div>
+    <div class="graph">
+      <h1>Hourly Weather Graph</h1>
+      <div class="graph-container">
+        {{ graph_div | safe }}
+      </div>
+    </div>
+    <div class="img-and-sidebar">
+      <div class="hero-wrapper">
+        <img class="hero-img" src="{{ hero_image.url }}" alt="hero_image">
+      </div>
+      <div class="weekly-sidebar">
+        <h2>Weekly Forecast</h2>
+        {% for day in weekly %}
+        <div class="day-card">
+          <p><strong>{{ day.date.strftime('%b %d') }}</strong></p>
+          <img src="{{ day.icon_url }}" alt="icon" style="width:50px; height:50px;">
+          <p>{{ day.temp }}°F</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+</div>
+{% endblock %}

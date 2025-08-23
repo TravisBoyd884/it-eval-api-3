@@ -39,8 +39,8 @@ def register():
                 db.commit()
             except db.IntegrityError:
                 error = f"Username {username} already exists."
-        else:
-            return redirect(url_for("auth.login"))
+            else:
+                return redirect(url_for("auth.login"))
 
         flash(error)
     return render_template("auth/register.html")
@@ -65,7 +65,7 @@ def login():
         if error is None:
             session.clear()
             session["user_id"] = user["id"]
-            return redirect(url_for("index"))
+            return redirect(url_for("weather.index"))
 
         flash(error)
     return render_template("/auth/login.html")
@@ -86,7 +86,7 @@ def load_logged_in_user():
 @bp.route("/logout")
 def logout():
     session.clear()
-    return redirect(url_for("index"))
+    return redirect(url_for("weather.index"))
 
 
 def login_required(view):

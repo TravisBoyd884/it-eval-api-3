@@ -4,6 +4,12 @@ version = "1.0.0"
 description = "Weather app developed by Travis Boyd"
 dependencies = [
     "flask",
+    "click",
+    "datetime",
+    "dotenv",
+    "plotly",
+    "requests",
+    "werkzeug",
 ]
 
 [build-system]

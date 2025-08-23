@@ -50,6 +50,116 @@ nav ul {
   padding: 0;
 }
 
+.weather-hero-img {
+}
+
+.hero-wrapper {
+  position: relative;
+}
+
+.hero-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 12px; /* offset down */
+  left: 12px; /* offset right */
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: #ffde7a; /* color of offset rectangle */
+  z-index: 0;
+}
+
+.hero-img {
+  position: relative;
+  display: block;
+  max-width: 800px;
+  max-height: 800px;
+  border-radius: 12px;
+  object-fit: cover;
+  border-radius: 12px;
+  z-index: 1;
+}
+.img-and-sidebar {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.weekly-sidebar {
+  flex: 0 0 200px;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  color: #16bcd8;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.weekly-sidebar h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #16bcd8;
+}
+
+.day-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+  width: 100%;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+  background: #f9f9f9;
+  font-size: 0.9rem;
+}
+
+.day-card img {
+  width: 40px;
+  height: 40px;
+  margin: 0 0.5rem;
+}
+
+.day-card p {
+  margin: 0 0.25rem;
+  white-space: nowrap;
+}
+
+.hourly-container {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+}
+
+.hour-card {
+  flex: 0 0 auto;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+  width: 120px;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+  background: #f9f9f9;
+  color: #16bcd8;
+}
+
+.hour-card img {
+  width: 50px;
+  height: 50px;
+}
+
+.hourly-container::-webkit-scrollbar {
+  height: 8px;
+}
+.hourly-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
 .user {
   color: white;
 }
@@ -93,6 +203,11 @@ header .action {
   font-weight: bold;
   font-size: 1em;
 }
+.temp-icon {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
 
 .hero {
   background-color: #16bcd8;
@@ -105,16 +220,16 @@ header .action {
 }
 
 .logo-img {
-  width: 100%; /* scale to container width */
-  height: auto; /* maintain aspect ratio */
-  min-width: 100px; /* optional limit */
-  max-width: 300px; /* optional limit */
+  width: 100%;
+  height: auto;
+  min-width: 100px;
+  max-width: 250px;
 }
 
 .globe-img {
-  width: 100%; /* scale to container width */
-  height: auto; /* maintain aspect ratio */
-  max-width: 600px; /* optional limit */
+  width: 100%;
+  height: auto;
+  max-width: 600px;
 }
 
 @media (max-width: 800px) {
@@ -155,9 +270,9 @@ header .action {
 }
 
 input::placeholder {
-  color: white; /* black text instead of faded */
-  opacity: 1; /* make fully opaque (default is ~0.5) */
-  font-style: normal; /* optional: remove italic if needed */
+  color: white;
+  opacity: 1;
+  font-style: normal;
 }
 
 .searchinputwrapper {
@@ -169,8 +284,8 @@ input::placeholder {
   color: white;
   display: flex;
   align-items: center;
-  padding: 0 1rem; /* horizontal padding only */
-  background-color: #16bcd8; /* optional */
+  padding: 0 1rem;
+  background-color: #16bcd8;
   gap: 0.5rem;
   overflow: hidden;
 }
@@ -181,13 +296,13 @@ input::placeholder {
 }
 
 .searchinput {
-  flex: 1; /* take up remaining space */
+  flex: 1;
   border: none;
   outline: none;
   background: transparent;
   color: white;
   font-size: clamp(0.5rem, 2vw, 1.25rem);
-  padding: 0; /* remove default padding */
+  padding: 0;
 }
 
 .location-button {
