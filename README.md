@@ -105,8 +105,6 @@ Include a screenshot or two of your working application (optional but helpful!)
 
 ## 🎯 What I Learned
 
-Optional: What was new or challenging about this project?
-
 Through building this project, I learned how to integrate multiple third-party APIs into a Flask application and handle the differences between them. I became more comfortable working with Flask and Jinja, particularly in organizing routes, passing data into templates, and keeping configuration values safe with environment variables.
 
 I also learned how to use Plotly to create interactive visualizations, which helped me understand how to process and present time-series data like hourly weather conditions. While working with the Unsplash API, I practiced writing logic to make image queries context-aware, combining both the city and current weather to improve the user experience.
