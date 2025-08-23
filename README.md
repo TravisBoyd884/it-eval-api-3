@@ -26,7 +26,7 @@ Unsplash:
 
 1. Go to [https://unsplash.com/developers](https://unsplash.com/developers) and log in
 2. Create a new Application
-3. Copy your Access Key. Use this as UNSPLASH_ACCESS_KEY 4.
+3. Copy your Access Key. Use this as UNSPLASH_ACCESS_KEY
 
 ### Then:
 
@@ -61,11 +61,13 @@ flask --app ./src/weatherboyd run
 - [x] Image fetching based on weather
 - [x] Clean UI for city input
 - [x] Error handling for invalid cities
+- [x] Authentication
 
 ## 🤖 AI Assistance Used
 
 - **Tool used:** ChatGPT
-  I used ChatGPT as a coding assistant while developing this project. It helped me in two main ways:
+
+I used ChatGPT as a coding assistant while developing this project. It helped me in two main ways:
 
 Documentation support.
 
@@ -102,6 +104,8 @@ If I had more time, I would fully implement the current location feature, which 
 
 I would also create a suite of unit tests to verify core logic such as input parsing, API request handling, and data formatting. In addition, I would add integration tests to ensure the end-to-end flow — from fetching weather data to rendering graphs and images — works correctly. These improvements would make the application more complete, reliable, and easier to maintain.
 
+Further, I would store user locations in a database to fetch locations they frequently use in order to get responses faster.
+
 ## 📸Video
 
 [Watch the demo on YouTube](https://youtu.be/YOUR_VIDEO_ID)
@@ -112,4 +116,4 @@ Through building this project, I learned how to integrate multiple third-party A
 
 I also learned how to use Plotly to create interactive visualizations, which helped me understand how to process and present time-series data like hourly weather conditions. While working with the Unsplash API, I practiced writing logic to make image queries context-aware, combining both the city and current weather to improve the user experience.
 
-Finally, I gained experience in thinking about project structure, error handling, and user input validation — skills that will carry over into future projects and make me a stronger developer.
+Finally, I gained experience in thinking about project structure, error handling, and user input validation — skills that will carry over intofuture projects and make me a stronger developer.
